@@ -1,0 +1,89 @@
+A blocking operation was interrupted by a call to WSACancelBlockingCall
+A blocking operation was interrupted by a call to WSACancelBlockingCall
+Not listening. You must call the Start() method before calling this method.
+Not listening. You must call the Start() method before calling this method.
+A blocking operation was interrupted by a call to WSACancelBlockingCall
+A blocking operation was interrupted by a call to WSACancelBlockingCall
+A blocking operation was interrupted by a call to WSACancelBlockingCall
+A blocking operation was interrupted by a call to WSACancelBlockingCall
+A blocking operation was interrupted by a call to WSACancelBlockingCall
+A blocking operation was interrupted by a call to WSACancelBlockingCall
+A blocking operation was interrupted by a call to WSACancelBlockingCall
+A blocking operation was interrupted by a call to WSACancelBlockingCall
+A blocking operation was interrupted by a call to WSACancelBlockingCall
+A blocking operation was interrupted by a call to WSACancelBlockingCall
+A blocking operation was interrupted by a call to WSACancelBlockingCall
+Not listening. You must call the Start() method before calling this method.
+A blocking operation was interrupted by a call to WSACancelBlockingCall
+A blocking operation was interrupted by a call to WSACancelBlockingCall
+A blocking operation was interrupted by a call to WSACancelBlockingCall
+A blocking operation was interrupted by a call to WSACancelBlockingCall
+A blocking operation was interrupted by a call to WSACancelBlockingCall
+Not listening. You must call the Start() method before calling this method.
+A blocking operation was interrupted by a call to WSACancelBlockingCall
+A blocking operation was interrupted by a call to WSACancelBlockingCall
+Not listening. You must call the Start() method before calling this method.
+A blocking operation was interrupted by a call to WSACancelBlockingCall
+A blocking operation was interrupted by a call to WSACancelBlockingCall
+A blocking operation was interrupted by a call to WSACancelBlockingCall
+A blocking operation was interrupted by a call to WSACancelBlockingCall
+Not listening. You must call the Start() method before calling this method.
+Not listening. You must call the Start() method before calling this method.
+A blocking operation was interrupted by a call to WSACancelBlockingCall
+A blocking operation was interrupted by a call to WSACancelBlockingCall
+Not listening. You must call the Start() method before calling this method.
+A blocking operation was interrupted by a call to WSACancelBlockingCall
+Not listening. You must call the Start() method before calling this method.
+Not listening. You must call the Start() method before calling this method.
+A blocking operation was interrupted by a call to WSACancelBlockingCall
+A blocking operation was interrupted by a call to WSACancelBlockingCall
+Not listening. You must call the Start() method before calling this method.
+A blocking operation was interrupted by a call to WSACancelBlockingCall
+Not listening. You must call the Start() method before calling this method.
+A blocking operation was interrupted by a call to WSACancelBlockingCall
+Not listening. You must call the Start() method before calling this method.
+Not listening. You must call the Start() method before calling this method.
+Not listening. You must call the Start() method before calling this method.
+Not listening. You must call the Start() method before calling this method.
+Not listening. You must call the Start() method before calling this method.
+A blocking operation was interrupted by a call to WSACancelBlockingCall
+A blocking operation was interrupted by a call to WSACancelBlockingCall
+A blocking operation was interrupted by a call to WSACancelBlockingCall
+Not listening. You must call the Start() method before calling this method.
+Not listening. You must call the Start() method before calling this method.
+Not listening. You must call the Start() method before calling this method.
+Not listening. You must call the Start() method before calling this method.
+Not listening. You must call the Start() method before calling this method.
+Not listening. You must call the Start() method before calling this method.
+Not listening. You must call the Start() method before calling this method.
+Not listening. You must call the Start() method before calling this method.
+Not listening. You must call the Start() method before calling this method.
+Not listening. You must call the Start() method before calling this method.
+Not listening. You must call the Start() method before calling this method.
+Not listening. You must call the Start() method before calling this method.
+Not listening. You must call the Start() method before calling this method.
+Not listening. You must call the Start() method before calling this method.
+Not listening. You must call the Start() method before calling this method.
+Not listening. You must call the Start() method before calling this method.
+Not listening. You must call the Start() method before calling this method.
+Not listening. You must call the Start() method before calling this method.
+Not listening. You must call the Start() method before calling this method.
+Not listening. You must call the Start() method before calling this method.
+Not listening. You must call the Start() method before calling this method.
+Not listening. You must call the Start() method before calling this method.
+Not listening. You must call the Start() method before calling this method.
+Not listening. You must call the Start() method before calling this method.
+Not listening. You must call the Start() method before calling this method.
+Not listening. You must call the Start() method before calling this method.
+Not listening. You must call the Start() method before calling this method.
+Not listening. You must call the Start() method before calling this method.
+Not listening. You must call the Start() method before calling this method.
+Not listening. You must call the Start() method before calling this method.
+Not listening. You must call the Start() method before calling this method.
+Not listening. You must call the Start() method before calling this method.
+Not listening. You must call the Start() method before calling this method.
+Not listening. You must call the Start() method before calling this method.
+Not listening. You must call the Start() method before calling this method.
+Not listening. You must call the Start() method before calling this method.
+Not listening. You must call the Start() method before calling this method.
+Not listening. You must call the Start() method before calling this method.

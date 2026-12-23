@@ -1,0 +1,67 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\PEEVEE_OHC\\Project\\OHC_Management_Sys\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{863453F0-1DB3-49FB-BC48-130EB6A38BD8}|OHC_Management_Sys\\OHC_Management_Sys.vbproj|d:\\peevee_ohc\\project\\ohc_management_sys\\ohc_management_sys\\frmohcontrolpanel.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}",
+      "RelativeMoniker": "D:0:0:{863453F0-1DB3-49FB-BC48-130EB6A38BD8}|OHC_Management_Sys\\OHC_Management_Sys.vbproj|solutionrelative:ohc_management_sys\\frmohcontrolpanel.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{863453F0-1DB3-49FB-BC48-130EB6A38BD8}|OHC_Management_Sys\\OHC_Management_Sys.vbproj|D:\\PEEVEE_OHC\\Project\\OHC_Management_Sys\\ohc_management_sys\\frmohcontrolpanel.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}|Form",
+      "RelativeMoniker": "D:0:0:{863453F0-1DB3-49FB-BC48-130EB6A38BD8}|OHC_Management_Sys\\OHC_Management_Sys.vbproj|solutionrelative:ohc_management_sys\\frmohcontrolpanel.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{00000000-0000-0000-0000-000000000000}|\u003CSolution\u003E|OHC_Management_Sys||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "frmOHControlPanel.vb",
+              "DocumentMoniker": "D:\\PEEVEE_OHC\\Project\\OHC_Management_Sys\\OHC_Management_Sys\\frmOHControlPanel.vb",
+              "RelativeDocumentMoniker": "OHC_Management_Sys\\frmOHControlPanel.vb",
+              "ToolTip": "D:\\PEEVEE_OHC\\Project\\OHC_Management_Sys\\OHC_Management_Sys\\frmOHControlPanel.vb",
+              "RelativeToolTip": "OHC_Management_Sys\\frmOHControlPanel.vb",
+              "ViewState": "AgIAAIcEAAAAAAAAAAAgwIUEAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
+              "WhenOpened": "2026-12-22T10:19:59.912Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "frmOHControlPanel.vb [Design]",
+              "DocumentMoniker": "D:\\PEEVEE_OHC\\Project\\OHC_Management_Sys\\OHC_Management_Sys\\frmOHControlPanel.vb",
+              "RelativeDocumentMoniker": "OHC_Management_Sys\\frmOHControlPanel.vb",
+              "ToolTip": "D:\\project\\PEEVEE Textiles\\OHC_Management_Sys\\OHC_Management_Sys\\frmOHControlPanel.vb [Design]",
+              "RelativeToolTip": "..\\..\\..\\project\\PEEVEE Textiles\\OHC_Management_Sys\\OHC_Management_Sys\\frmOHControlPanel.vb [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003525|",
+              "WhenOpened": "2026-12-22T10:20:00.213Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "OHC_Management_Sys",
+              "DocumentMoniker": "D:\\PEEVEE_OHC\\Project\\OHC_Management_Sys\\OHC_Management_Sys\\OHC_Management_Sys.vbproj",
+              "RelativeDocumentMoniker": "OHC_Management_Sys\\OHC_Management_Sys.vbproj",
+              "ToolTip": "D:\\PEEVEE_OHC\\Project\\OHC_Management_Sys\\OHC_Management_Sys\\OHC_Management_Sys.vbproj",
+              "RelativeToolTip": "OHC_Management_Sys\\OHC_Management_Sys.vbproj",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003380|",
+              "WhenOpened": "2026-12-22T10:20:00.215Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,385 @@
+USE [master]
+GO
+/****** Object:  Database [PeeveeOHCPosSystem1]    Script Date: 24/02/2020 11:31:03 ******/
+CREATE DATABASE [PeeveeOHCPosSystem1]
+ CONTAINMENT = NONE
+ ON  PRIMARY 
+( NAME = N'PeeveeOHCPosSystem1', FILENAME = N'E:\sql\PeeveeOHCPosSystem1.mdf' , SIZE = 4096KB , MAXSIZE = UNLIMITED, FILEGROWTH = 1024KB )
+ LOG ON 
+( NAME = N'PeeveeOHCPosSystem1_log', FILENAME = N'E:\sql\PeeveeOHCPosSystem1_log.ldf' , SIZE = 1024KB , MAXSIZE = 2048GB , FILEGROWTH = 10%)
+GO
+ALTER DATABASE [PeeveeOHCPosSystem1] SET COMPATIBILITY_LEVEL = 110
+GO
+IF (1 = FULLTEXTSERVICEPROPERTY('IsFullTextInstalled'))
+begin
+EXEC [PeeveeOHCPosSystem1].[dbo].[sp_fulltext_database] @action = 'enable'
+end
+GO
+ALTER DATABASE [PeeveeOHCPosSystem1] SET ANSI_NULL_DEFAULT OFF 
+GO
+ALTER DATABASE [PeeveeOHCPosSystem1] SET ANSI_NULLS OFF 
+GO
+ALTER DATABASE [PeeveeOHCPosSystem1] SET ANSI_PADDING OFF 
+GO
+ALTER DATABASE [PeeveeOHCPosSystem1] SET ANSI_WARNINGS OFF 
+GO
+ALTER DATABASE [PeeveeOHCPosSystem1] SET ARITHABORT OFF 
+GO
+ALTER DATABASE [PeeveeOHCPosSystem1] SET AUTO_CLOSE OFF 
+GO
+ALTER DATABASE [PeeveeOHCPosSystem1] SET AUTO_CREATE_STATISTICS ON 
+GO
+ALTER DATABASE [PeeveeOHCPosSystem1] SET AUTO_SHRINK OFF 
+GO
+ALTER DATABASE [PeeveeOHCPosSystem1] SET AUTO_UPDATE_STATISTICS ON 
+GO
+ALTER DATABASE [PeeveeOHCPosSystem1] SET CURSOR_CLOSE_ON_COMMIT OFF 
+GO
+ALTER DATABASE [PeeveeOHCPosSystem1] SET CURSOR_DEFAULT  GLOBAL 
+GO
+ALTER DATABASE [PeeveeOHCPosSystem1] SET CONCAT_NULL_YIELDS_NULL OFF 
+GO
+ALTER DATABASE [PeeveeOHCPosSystem1] SET NUMERIC_ROUNDABORT OFF 
+GO
+ALTER DATABASE [PeeveeOHCPosSystem1] SET QUOTED_IDENTIFIER OFF 
+GO
+ALTER DATABASE [PeeveeOHCPosSystem1] SET RECURSIVE_TRIGGERS OFF 
+GO
+ALTER DATABASE [PeeveeOHCPosSystem1] SET  DISABLE_BROKER 
+GO
+ALTER DATABASE [PeeveeOHCPosSystem1] SET AUTO_UPDATE_STATISTICS_ASYNC OFF 
+GO
+ALTER DATABASE [PeeveeOHCPosSystem1] SET DATE_CORRELATION_OPTIMIZATION OFF 
+GO
+ALTER DATABASE [PeeveeOHCPosSystem1] SET TRUSTWORTHY OFF 
+GO
+ALTER DATABASE [PeeveeOHCPosSystem1] SET ALLOW_SNAPSHOT_ISOLATION OFF 
+GO
+ALTER DATABASE [PeeveeOHCPosSystem1] SET PARAMETERIZATION SIMPLE 
+GO
+ALTER DATABASE [PeeveeOHCPosSystem1] SET READ_COMMITTED_SNAPSHOT OFF 
+GO
+ALTER DATABASE [PeeveeOHCPosSystem1] SET HONOR_BROKER_PRIORITY OFF 
+GO
+ALTER DATABASE [PeeveeOHCPosSystem1] SET RECOVERY SIMPLE 
+GO
+ALTER DATABASE [PeeveeOHCPosSystem1] SET  MULTI_USER 
+GO
+ALTER DATABASE [PeeveeOHCPosSystem1] SET PAGE_VERIFY CHECKSUM  
+GO
+ALTER DATABASE [PeeveeOHCPosSystem1] SET DB_CHAINING OFF 
+GO
+ALTER DATABASE [PeeveeOHCPosSystem1] SET FILESTREAM( NON_TRANSACTED_ACCESS = OFF ) 
+GO
+ALTER DATABASE [PeeveeOHCPosSystem1] SET TARGET_RECOVERY_TIME = 0 SECONDS 
+GO
+USE [PeeveeOHCPosSystem1]
+GO
+/****** Object:  Table [dbo].[Article]    Script Date: 24/02/2020 11:31:04 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_PADDING ON
+GO
+CREATE TABLE [dbo].[Article](
+	[ID] [int] NULL,
+	[Sort_no] [varchar](50) NULL,
+	[Warp_count] [varchar](50) NULL,
+	[Weft_count] [varchar](50) NULL,
+	[EPI] [int] NULL,
+	[PPI] [int] NULL,
+	[DateRif] [varchar](50) NULL,
+	[Send] [varchar](50) NULL
+) ON [PRIMARY]
+
+GO
+SET ANSI_PADDING OFF
+GO
+/****** Object:  Table [dbo].[Manual_OHOperation]    Script Date: 24/02/2020 11:31:04 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_PADDING ON
+GO
+CREATE TABLE [dbo].[Manual_OHOperation](
+	[OHCrane] [char](4) NULL,
+	[Oper] [char](2) NULL,
+	[status] [char](1) NULL
+) ON [PRIMARY]
+
+GO
+SET ANSI_PADDING OFF
+GO
+/****** Object:  Table [dbo].[OH_CompleteManualOper]    Script Date: 24/02/2020 11:31:04 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_PADDING ON
+GO
+CREATE TABLE [dbo].[OH_CompleteManualOper](
+	[OHCrane] [char](1) NULL,
+	[Moper] [char](2) NULL,
+	[status] [char](1) NULL
+) ON [PRIMARY]
+
+GO
+SET ANSI_PADDING OFF
+GO
+/****** Object:  Table [dbo].[OH_ErrorData]    Script Date: 24/02/2020 11:31:04 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_PADDING ON
+GO
+CREATE TABLE [dbo].[OH_ErrorData](
+	[err] [varchar](50) NULL,
+	[errCode] [int] NULL
+) ON [PRIMARY]
+
+GO
+SET ANSI_PADDING OFF
+GO
+/****** Object:  Table [dbo].[OH_ManualOper_Status]    Script Date: 24/02/2020 11:31:04 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_PADDING ON
+GO
+CREATE TABLE [dbo].[OH_ManualOper_Status](
+	[OHC] [char](1) NULL,
+	[manualSt] [char](1) NULL
+) ON [PRIMARY]
+
+GO
+SET ANSI_PADDING OFF
+GO
+/****** Object:  Table [dbo].[OH_Master_Data]    Script Date: 24/02/2020 11:31:04 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_PADDING ON
+GO
+CREATE TABLE [dbo].[OH_Master_Data](
+	[dataid] [int] NOT NULL,
+	[OHTrack] [char](1) NOT NULL,
+	[OHCrane] [char](4) NOT NULL,
+	[LPS] [char](1) NOT NULL,
+	[LPSNo] [int] NOT NULL,
+	[trackPos] [int] NOT NULL,
+	[trackUOM] [varchar](5) NOT NULL
+) ON [PRIMARY]
+
+GO
+SET ANSI_PADDING OFF
+GO
+/****** Object:  Table [dbo].[OHC_Data]    Script Date: 24/02/2020 11:31:04 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_PADDING ON
+GO
+CREATE TABLE [dbo].[OHC_Data](
+	[id] [int] NOT NULL,
+	[OHC] [char](1) NOT NULL,
+	[track] [char](1) NOT NULL,
+	[ipaddr] [varchar](50) NOT NULL,
+	[port] [varchar](50) NOT NULL
+) ON [PRIMARY]
+
+GO
+SET ANSI_PADDING OFF
+GO
+/****** Object:  Table [dbo].[OHCompleted_Request_Data]    Script Date: 24/02/2020 11:31:04 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_PADDING ON
+GO
+CREATE TABLE [dbo].[OHCompleted_Request_Data](
+	[Creqid] [bigint] IDENTITY(1,1) NOT NULL,
+	[OHCrane] [char](4) NULL,
+	[OHTrack] [char](1) NULL,
+	[LPS_From] [char](1) NULL,
+	[LPS_From_No] [char](5) NULL,
+	[L_UL_From] [char](2) NULL,
+	[LPS_To] [char](1) NULL,
+	[LPS_To_No] [char](5) NULL,
+	[L_UL_To] [char](2) NULL,
+	[ipaddress] [varchar](50) NULL,
+	[port] [int] NULL,
+	[reqdt] [varchar](50) NULL,
+	[reqtime] [varchar](50) NULL,
+	[deviceID] [varchar](50) NULL,
+	[Operator] [varchar](50) NULL,
+	[cdate] [varchar](50) NULL,
+	[ctime] [varchar](50) NULL
+) ON [PRIMARY]
+
+GO
+SET ANSI_PADDING OFF
+GO
+/****** Object:  Table [dbo].[OHCurrent_Pos_Data]    Script Date: 24/02/2020 11:31:04 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_PADDING ON
+GO
+CREATE TABLE [dbo].[OHCurrent_Pos_Data](
+	[OHCrane] [char](4) NOT NULL,
+	[cpos] [int] NOT NULL
+) ON [PRIMARY]
+
+GO
+SET ANSI_PADDING OFF
+GO
+/****** Object:  Table [dbo].[OHOperate_Request_Data]    Script Date: 24/02/2020 11:31:04 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_PADDING ON
+GO
+CREATE TABLE [dbo].[OHOperate_Request_Data](
+	[Oreqid] [bigint] NOT NULL,
+	[OHCrane] [char](4) NULL,
+	[OHTrack] [char](1) NULL,
+	[LPS_From] [char](1) NULL,
+	[LPS_From_No] [char](5) NULL,
+	[L_UL_From] [char](2) NULL,
+	[LPS_To] [char](1) NULL,
+	[LPS_To_No] [char](5) NULL,
+	[L_UL_To] [char](2) NULL,
+	[ipaddress] [varchar](50) NULL,
+	[port] [int] NULL,
+	[reqdt] [varchar](50) NULL,
+	[reqtime] [varchar](50) NULL,
+	[deviceID] [varchar](50) NULL,
+	[Operator] [varchar](50) NULL
+) ON [PRIMARY]
+
+GO
+SET ANSI_PADDING OFF
+GO
+/****** Object:  Table [dbo].[OHOperation_Command]    Script Date: 24/02/2020 11:31:04 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_PADDING ON
+GO
+CREATE TABLE [dbo].[OHOperation_Command](
+	[OHCrane] [char](4) NULL,
+	[Oper] [char](2) NULL,
+	[status] [char](1) NULL
+) ON [PRIMARY]
+
+GO
+SET ANSI_PADDING OFF
+GO
+/****** Object:  Table [dbo].[OHRequest_Queue_Data]    Script Date: 24/02/2020 11:31:04 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_PADDING ON
+GO
+CREATE TABLE [dbo].[OHRequest_Queue_Data](
+	[requestid] [bigint] IDENTITY(1,1) NOT NULL,
+	[OHCrane] [char](4) NULL,
+	[OHTrack] [char](1) NULL,
+	[LPS_From] [char](1) NULL,
+	[LPS_From_No] [char](5) NULL,
+	[L_UL_From] [char](2) NULL,
+	[LPS_To] [char](1) NULL,
+	[LPS_To_No] [char](5) NULL,
+	[L_UL_To] [char](2) NULL,
+	[ipaddress] [varchar](50) NULL,
+	[port] [int] NULL,
+	[reqdt] [varchar](50) NULL,
+	[reqtime] [varchar](50) NULL,
+	[deviceID] [varchar](50) NULL,
+	[Operator] [varchar](50) NULL
+) ON [PRIMARY]
+
+GO
+SET ANSI_PADDING OFF
+GO
+/****** Object:  Table [dbo].[OHStart_Request_Data]    Script Date: 24/02/2020 11:31:04 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_PADDING ON
+GO
+CREATE TABLE [dbo].[OHStart_Request_Data](
+	[Sreqid] [bigint] IDENTITY(1,1) NOT NULL,
+	[OHCrane] [char](4) NULL,
+	[OHTrack] [char](1) NULL,
+	[LPS_From] [char](1) NULL,
+	[LPS_From_No] [char](5) NULL,
+	[L_UL_From] [char](2) NULL,
+	[LPS_To] [char](1) NULL,
+	[LPS_To_No] [char](5) NULL,
+	[L_UL_To] [char](2) NULL,
+	[ipaddress] [varchar](50) NULL,
+	[port] [int] NULL,
+	[reqdt] [varchar](50) NULL,
+	[reqtime] [varchar](50) NULL,
+	[deviceID] [varchar](50) NULL,
+	[Operator] [varchar](50) NULL,
+	[sdate] [varchar](50) NULL,
+	[stime] [varchar](50) NULL
+) ON [PRIMARY]
+
+GO
+SET ANSI_PADDING OFF
+GO
+/****** Object:  Table [dbo].[OHStatus_Data]    Script Date: 24/02/2020 11:31:04 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_PADDING ON
+GO
+CREATE TABLE [dbo].[OHStatus_Data](
+	[OHCrane] [char](4) NULL,
+	[OHTrack] [char](1) NULL,
+	[status] [char](1) NULL,
+	[statusCode] [char](1) NULL
+) ON [PRIMARY]
+
+GO
+SET ANSI_PADDING OFF
+GO
+/****** Object:  Table [dbo].[OHTravel_Data]    Script Date: 24/02/2020 11:31:04 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_PADDING ON
+GO
+CREATE TABLE [dbo].[OHTravel_Data](
+	[FromLPS] [varchar](50) NULL,
+	[FromLPSNo] [varchar](50) NULL,
+	[ToLPS] [nchar](10) NULL,
+	[ToLPSNo] [varchar](50) NULL,
+	[FB] [char](1) NULL,
+	[hops] [int] NULL
+) ON [PRIMARY]
+
+GO
+SET ANSI_PADDING OFF
+GO
+USE [master]
+GO
+ALTER DATABASE [PeeveeOHCPosSystem1] SET  READ_WRITE 
+GO

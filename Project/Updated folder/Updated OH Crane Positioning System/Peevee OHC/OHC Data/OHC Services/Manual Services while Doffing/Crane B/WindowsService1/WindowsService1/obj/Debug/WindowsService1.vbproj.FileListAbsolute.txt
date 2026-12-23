@@ -1,0 +1,11 @@
+C:\Users\admin\Documents\Visual Studio 2008\Projects\WindowsService1\WindowsService1\obj\Debug\ResolveAssemblyReference.cache
+C:\Users\admin\Documents\Visual Studio 2008\Projects\WindowsService1\WindowsService1\obj\Debug\WindowsService1.Resources.resources
+C:\Users\admin\Documents\Visual Studio 2008\Projects\WindowsService1\WindowsService1\obj\Debug\WindowsService1.ProjectInstaller.resources
+C:\Users\admin\Documents\Visual Studio 2008\Projects\WindowsService1\WindowsService1\obj\Debug\WindowsService1.vbproj.GenerateResource.Cache
+C:\Users\admin\Documents\Visual Studio 2008\Projects\WindowsService1\WindowsService1\bin\Debug\WindowsService1.exe
+C:\Users\admin\Documents\Visual Studio 2008\Projects\WindowsService1\WindowsService1\bin\Debug\WindowsService1.pdb
+C:\Users\admin\Documents\Visual Studio 2008\Projects\WindowsService1\WindowsService1\bin\Debug\WindowsService1.xml
+C:\Users\admin\Documents\Visual Studio 2008\Projects\WindowsService1\WindowsService1\bin\Debug\ModbusTCP.dll
+C:\Users\admin\Documents\Visual Studio 2008\Projects\WindowsService1\WindowsService1\obj\Debug\WindowsService1.exe
+C:\Users\admin\Documents\Visual Studio 2008\Projects\WindowsService1\WindowsService1\obj\Debug\WindowsService1.xml
+C:\Users\admin\Documents\Visual Studio 2008\Projects\WindowsService1\WindowsService1\obj\Debug\WindowsService1.pdb

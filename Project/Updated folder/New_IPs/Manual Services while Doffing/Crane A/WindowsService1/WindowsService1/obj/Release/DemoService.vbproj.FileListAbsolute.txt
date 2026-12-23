@@ -1,0 +1,11 @@
+E:\OHC Data\OHC Services\Manual Services while Doffing\Crane A\WindowsService1\WindowsService1\bin\Release\ModbusTCP.dll
+E:\OHC Data\OHC Services\Manual Services while Doffing\Crane A\WindowsService1\WindowsService1\obj\Release\ResolveAssemblyReference.cache
+E:\OHC Data\OHC Services\Manual Services while Doffing\Crane A\WindowsService1\WindowsService1\obj\Release\DemoService.vbproj.GenerateResource.Cache
+E:\OHC Data\OHC Services\Manual Services while Doffing\Crane A\WindowsService1\WindowsService1\bin\Release\WindowsServiceA.exe
+E:\OHC Data\OHC Services\Manual Services while Doffing\Crane A\WindowsService1\WindowsService1\bin\Release\WindowsServiceA.pdb
+E:\OHC Data\OHC Services\Manual Services while Doffing\Crane A\WindowsService1\WindowsService1\bin\Release\WindowsServiceA.xml
+E:\OHC Data\OHC Services\Manual Services while Doffing\Crane A\WindowsService1\WindowsService1\obj\Release\WindowsServiceA.Resources.resources
+E:\OHC Data\OHC Services\Manual Services while Doffing\Crane A\WindowsService1\WindowsService1\obj\Release\WindowsServiceA.ProjectInstaller.resources
+E:\OHC Data\OHC Services\Manual Services while Doffing\Crane A\WindowsService1\WindowsService1\obj\Release\WindowsServiceA.exe
+E:\OHC Data\OHC Services\Manual Services while Doffing\Crane A\WindowsService1\WindowsService1\obj\Release\WindowsServiceA.xml
+E:\OHC Data\OHC Services\Manual Services while Doffing\Crane A\WindowsService1\WindowsService1\obj\Release\WindowsServiceA.pdb

@@ -1,0 +1,29 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.33423.256
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{F184B08F-C81C-45F6-A57F-5ABD9991F28F}") = "DemoService", "WindowsService1\DemoService.vbproj", "{4F9FFD50-6A17-4940-87CD-FA88C90A9A9E}"
+EndProject
+Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "DemoServicePLC", "DemoServicePLC\DemoServicePLC.vdproj", "{FDD3220C-C32E-44E4-A71E-5DF5C2FEA0AD}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{4F9FFD50-6A17-4940-87CD-FA88C90A9A9E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4F9FFD50-6A17-4940-87CD-FA88C90A9A9E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4F9FFD50-6A17-4940-87CD-FA88C90A9A9E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4F9FFD50-6A17-4940-87CD-FA88C90A9A9E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FDD3220C-C32E-44E4-A71E-5DF5C2FEA0AD}.Debug|Any CPU.ActiveCfg = Debug
+		{FDD3220C-C32E-44E4-A71E-5DF5C2FEA0AD}.Release|Any CPU.ActiveCfg = Release
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {6B08F48B-42E5-49CB-919D-0F337F2560D4}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,20 @@
+A blocking operation was interrupted by a call to WSACancelBlockingCall
+A blocking operation was interrupted by a call to WSACancelBlockingCall
+Cannot access a disposed object.
+Object name: 'System.Net.Sockets.Socket'.
+Cannot access a disposed object.
+Object name: 'System.Net.Sockets.Socket'.
+Cannot access a disposed object.
+Object name: 'System.Net.Sockets.Socket'.
+Cannot access a disposed object.
+Object name: 'System.Net.Sockets.Socket'.
+Cannot access a disposed object.
+Object name: 'System.Net.Sockets.Socket'.
+Cannot access a disposed object.
+Object name: 'System.Net.Sockets.Socket'.
+Cannot access a disposed object.
+Object name: 'System.Net.Sockets.Socket'.
+Cannot access a disposed object.
+Object name: 'System.Net.Sockets.Socket'.
+Cannot access a disposed object.
+Object name: 'System.Net.Sockets.Socket'.

@@ -1,0 +1,7 @@
+$ServicePID = (get-wmiobject win32_service | where { $_.name -eq 'MANUAL_DOFF_B'}).processID
+taskkill /f /pid $ServicePID
+$ServicePID = (get-wmiobject win32_service | where { $_.name -eq 'COMP_MANUAL_B'}).processID
+taskkill /f /pid $ServicePID
+$ServicePID = (get-wmiobject win32_service | where { $_.name -eq 'OH_B'}).processID
+taskkill /f /pid $ServicePID
+

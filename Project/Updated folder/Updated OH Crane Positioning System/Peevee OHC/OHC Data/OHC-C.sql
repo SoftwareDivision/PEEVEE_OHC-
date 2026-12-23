@@ -1,0 +1,16 @@
+update Manual_OHOperation set Oper='BR' where OHCrane='C'
+update OH_ManualOper_Status set manualSt='0' where OHC='C'
+UPDATE OHStatus_Data SET STATUS='0',STATUSCODE='I' WHERE OHCrane='C'
+update OHOperation_Command set Oper='BR' where OHCrane='C'
+
+delete from OHOperate_Request_Data where OHCrane='C'
+delete from OHRequest_Queue_Data where OHCrane='C'
+delete from OHStart_Request_Data where OHCrane='C'
+
+select * from Manual_OHOperation where OHCrane='C'
+SELECT * FROM OH_ManualOper_Status where OHC='C'
+select * from OHStatus_Data where OHCrane='C'
+select * from OHOperation_Command where OHCrane='C'
+select * from OHRequest_Queue_Data where OHCrane='C'
+select * from OHOperate_Request_Data where OHCrane='C'
+SELECT * FROM OHCompleted_Request_Data where OHCrane='C'

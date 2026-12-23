@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DataSet1" targetNamespace="http://tempuri.org/DataSet1.xsd" xmlns:mstns="http://tempuri.org/DataSet1.xsd" xmlns="http://tempuri.org/DataSet1.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DataSet1" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="DataSet1" msprop:Generator_UserDSName="DataSet1">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="loomrolldata" msprop:Generator_UserTableName="loomrolldata" msprop:Generator_RowEvArgName="loomrolldataRowChangeEvent" msprop:Generator_TableVarName="tableloomrolldata" msprop:Generator_TablePropName="loomrolldata" msprop:Generator_RowDeletingName="loomrolldataRowDeleting" msprop:Generator_RowChangingName="loomrolldataRowChanging" msprop:Generator_RowDeletedName="loomrolldataRowDeleted" msprop:Generator_RowEvHandlerName="loomrolldataRowChangeEventHandler" msprop:Generator_TableClassName="loomrolldataDataTable" msprop:Generator_RowChangedName="loomrolldataRowChanged" msprop:Generator_RowClassName="loomrolldataRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="mrollno" msprop:Generator_ColumnVarNameInTable="columnmrollno" msprop:Generator_ColumnPropNameInRow="mrollno" msprop:Generator_ColumnPropNameInTable="mrollnoColumn" msprop:Generator_UserColumnName="mrollno" type="xs:string" minOccurs="0" />
+              <xs:element name="loomno" msprop:Generator_ColumnVarNameInTable="columnloomno" msprop:Generator_ColumnPropNameInRow="loomno" msprop:Generator_ColumnPropNameInTable="loomnoColumn" msprop:Generator_UserColumnName="loomno" type="xs:string" minOccurs="0" />
+              <xs:element name="sortno" msprop:Generator_ColumnVarNameInTable="columnsortno" msprop:Generator_ColumnPropNameInRow="sortno" msprop:Generator_ColumnPropNameInTable="sortnoColumn" msprop:Generator_UserColumnName="sortno" type="xs:string" minOccurs="0" />
+              <xs:element name="setno" msprop:Generator_ColumnVarNameInTable="columnsetno" msprop:Generator_ColumnPropNameInRow="setno" msprop:Generator_ColumnPropNameInTable="setnoColumn" msprop:Generator_UserColumnName="setno" type="xs:string" minOccurs="0" />
+              <xs:element name="doffdt" msprop:Generator_ColumnVarNameInTable="columndoffdt" msprop:Generator_ColumnPropNameInRow="doffdt" msprop:Generator_ColumnPropNameInTable="doffdtColumn" msprop:Generator_UserColumnName="doffdt" type="xs:string" minOccurs="0" />
+              <xs:element name="edate" msprop:Generator_ColumnVarNameInTable="columnedate" msprop:Generator_ColumnPropNameInRow="edate" msprop:Generator_ColumnPropNameInTable="edateColumn" msprop:Generator_UserColumnName="edate" type="xs:string" minOccurs="0" />
+              <xs:element name="etime" msprop:Generator_ColumnVarNameInTable="columnetime" msprop:Generator_ColumnPropNameInRow="etime" msprop:Generator_ColumnPropNameInTable="etimeColumn" msprop:Generator_UserColumnName="etime" type="xs:string" minOccurs="0" />
+              <xs:element name="mtrs" msprop:Generator_ColumnVarNameInTable="columnmtrs" msprop:Generator_ColumnPropNameInRow="mtrs" msprop:Generator_ColumnPropNameInTable="mtrsColumn" msprop:Generator_UserColumnName="mtrs" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="autodoff" msprop:Generator_TableClassName="autodoffDataTable" msprop:Generator_RowEvArgName="autodoffRowChangeEvent" msprop:Generator_TablePropName="autodoff" msprop:Generator_TableVarName="tableautodoff" msprop:Generator_RowEvHandlerName="autodoffRowChangeEventHandler" msprop:Generator_RowDeletingName="autodoffRowDeleting" msprop:Generator_RowChangingName="autodoffRowChanging" msprop:Generator_RowDeletedName="autodoffRowDeleted" msprop:Generator_UserTableName="autodoff" msprop:Generator_RowChangedName="autodoffRowChanged" msprop:Generator_RowClassName="autodoffRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="OHCrane" msprop:Generator_ColumnVarNameInTable="columnOHCrane" msprop:Generator_ColumnPropNameInRow="OHCrane" msprop:Generator_ColumnPropNameInTable="OHCraneColumn" msprop:Generator_UserColumnName="OHCrane" type="xs:string" minOccurs="0" />
+              <xs:element name="LPS_From_No" msprop:Generator_ColumnVarNameInTable="columnLPS_From_No" msprop:Generator_ColumnPropNameInRow="LPS_From_No" msprop:Generator_ColumnPropNameInTable="LPS_From_NoColumn" msprop:Generator_UserColumnName="LPS_From_No" type="xs:string" minOccurs="0" />
+              <xs:element name="ipaddress" msprop:Generator_ColumnVarNameInTable="columnipaddress" msprop:Generator_ColumnPropNameInRow="ipaddress" msprop:Generator_ColumnPropNameInTable="ipaddressColumn" msprop:Generator_UserColumnName="ipaddress" type="xs:string" minOccurs="0" />
+              <xs:element name="reqdt" msprop:Generator_ColumnVarNameInTable="columnreqdt" msprop:Generator_ColumnPropNameInRow="reqdt" msprop:Generator_ColumnPropNameInTable="reqdtColumn" msprop:Generator_UserColumnName="reqdt" type="xs:string" minOccurs="0" />
+              <xs:element name="reqtime" msprop:Generator_ColumnVarNameInTable="columnreqtime" msprop:Generator_ColumnPropNameInRow="reqtime" msprop:Generator_ColumnPropNameInTable="reqtimeColumn" msprop:Generator_UserColumnName="reqtime" type="xs:string" minOccurs="0" />
+              <xs:element name="cdate" msprop:Generator_ColumnVarNameInTable="columncdate" msprop:Generator_ColumnPropNameInRow="_cdate" msprop:Generator_ColumnPropNameInTable="cdateColumn" msprop:Generator_UserColumnName="cdate" type="xs:string" minOccurs="0" />
+              <xs:element name="ctime" msprop:Generator_ColumnVarNameInTable="columnctime" msprop:Generator_ColumnPropNameInRow="ctime" msprop:Generator_ColumnPropNameInTable="ctimeColumn" msprop:Generator_UserColumnName="ctime" type="xs:string" minOccurs="0" />
+              <xs:element name="deviceID" msprop:Generator_ColumnVarNameInTable="columndeviceID" msprop:Generator_ColumnPropNameInRow="deviceID" msprop:Generator_ColumnPropNameInTable="deviceIDColumn" msprop:Generator_UserColumnName="deviceID" type="xs:string" minOccurs="0" />
+              <xs:element name="LPS_To_No" msprop:Generator_ColumnVarNameInTable="columnLPS_To_no" msprop:Generator_ColumnPropNameInRow="LPS_To_no" msprop:Generator_ColumnPropNameInTable="LPS_To_noColumn" msprop:Generator_UserColumnName="LPS_To_No" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

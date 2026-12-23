@@ -1,0 +1,1 @@
+A blocking operation was interrupted by a call to WSACancelBlockingCall

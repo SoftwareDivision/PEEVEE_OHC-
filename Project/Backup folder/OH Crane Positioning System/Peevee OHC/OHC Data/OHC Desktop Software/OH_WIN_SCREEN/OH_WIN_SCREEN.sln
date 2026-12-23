@@ -1,0 +1,24 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 10.00
+# Visual Studio 2008
+Project("{F184B08F-C81C-45F6-A57F-5ABD9991F28F}") = "OH_WIN_SCREEN", "OH_WIN_SCREEN\OH_WIN_SCREEN.vbproj", "{11625705-8984-46A4-8171-B359B77079D8}"
+EndProject
+Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "OHC_Controller", "OHC_Controller\OHC_Controller.vdproj", "{07B86C3B-2C05-43CC-89C6-1A09E301828C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{11625705-8984-46A4-8171-B359B77079D8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{11625705-8984-46A4-8171-B359B77079D8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{11625705-8984-46A4-8171-B359B77079D8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{11625705-8984-46A4-8171-B359B77079D8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{07B86C3B-2C05-43CC-89C6-1A09E301828C}.Debug|Any CPU.ActiveCfg = Debug
+		{07B86C3B-2C05-43CC-89C6-1A09E301828C}.Release|Any CPU.ActiveCfg = Release
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
