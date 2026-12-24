@@ -1,8 +1,9 @@
-﻿Imports System.Data
+Imports System.Data
 Imports System.Data.SqlClient
 Imports System.IO
 Imports Microsoft.Reporting.WinForms
 Imports System.Configuration
+Imports System.ComponentModel
 Public Class frmLoomRollReport
     Dim app As New AppSettingsReader()
     Dim str As String = app.GetValue("con", GetType(String))
@@ -21,34 +22,46 @@ Public Class frmLoomRollReport
     Dim params4(0) As Microsoft.Reporting.WinForms.ReportParameter
 
     Public Sub fill_sort()
+        Dim items As New List(Of Object)()
         Try
-            Dim q As String = "select distinct(Sort_no) from Article"
-            Dim com = New SqlCommand(q, conL)
+            Dim q As String = "select distinct(Sort_no) from Article where Sort_no is not null order by Sort_no"
+            Dim com As New SqlCommand(q, conL)
+            com.CommandTimeout = 120
             conL.Open()
-            Dim rd = com.ExecuteReader
-            cbosort.Items.Clear()
-            While rd.Read
-                cbosort.Items.Add(rd.GetValue(0))
+            Dim rd As SqlDataReader = com.ExecuteReader()
+            While rd.Read()
+                items.Add(rd.GetValue(0))
             End While
-            conL.Close()
+            rd.Close()
+            cboSort.BeginUpdate()
+            cboSort.Items.Clear()
+            cboSort.Items.AddRange(items.ToArray())
+            cboSort.EndUpdate()
         Catch ex As Exception
-            conL.Close()
+        Finally
+            If conL.State = ConnectionState.Open Then conL.Close()
         End Try
     End Sub
 
     Public Sub fill_Loom()
+        Dim items As New List(Of Object)()
         Try
-            Dim q As String = "select distinct loomno from LoomRollBarcodeGeneration order by loomno"
-            Dim com As SqlCommand = New SqlCommand(q, con)
+            Dim q As String = "select distinct loomno from LoomRollBarcodeGeneration where loomno is not null order by loomno"
+            Dim com As New SqlCommand(q, con)
+            com.CommandTimeout = 120
             con.Open()
-            Dim rd As SqlDataReader = com.ExecuteReader
-            cboLoom.Items.Clear()
-            While rd.Read
-                cboLoom.Items.Add(rd.GetValue(0))
+            Dim rd As SqlDataReader = com.ExecuteReader()
+            While rd.Read()
+                items.Add(rd.GetValue(0))
             End While
-            con.Close()
+            rd.Close()
+            cboLoom.BeginUpdate()
+            cboLoom.Items.Clear()
+            cboLoom.Items.AddRange(items.ToArray())
+            cboLoom.EndUpdate()
         Catch ex As Exception
-            con.Close()
+        Finally
+            If con.State = ConnectionState.Open Then con.Close()
         End Try
     End Sub
 
@@ -67,111 +80,86 @@ Public Class frmLoomRollReport
     End Sub
 
     Private Sub btnreport_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnreport.Click
+        Dim fromStr As String = Format(dtpfrom.Value, "dd/MM/yyyy").ToString()
+        Dim toStr As String = Format(dtpto.Value, "dd/MM/yyyy").ToString()
+        Dim dtStr As String = Format(dtpdt.Value, "dd/MM/yyyy").ToString()
+        Dim filterLabel As String = "Date-wise"
+        Dim sql As String = "select mrollno, loomno, sortno, setno, doffdt, edate, etime, mtrs from LoomRollBarcodeGeneration where convert(date,edate,104) between convert(date,@from,104) and convert(date,@to,104)"
+        Dim loomVal As String = cboLoom.Text.Trim()
+        Dim sortVal As String = cboSort.Text.ToUpper().Trim()
+        Dim useLoom As Boolean = Not chkallLoom.Checked
+        Dim useSort As Boolean = Not chkallSort.Checked
 
-        'datewise
-        If chkallLoom.Checked = True And chkallSort.Checked = True Then
-            Try
-                con.Open()
-                ds = New DataSet
-                Dim yy As String = dtpfrom.Text.Substring(8, 2)
-                Dim sql As String = "select * from LoomRollBarcodeGeneration where convert(date,edate,104) between convert(date,'" & Format(dtpfrom.Value, "dd/MM/yyyy").ToString & "',104) and convert(date,'" & Format(dtpto.Value, "dd/MM/yyyy").ToString & "',104) order by convert(date,edate,104),RollNo asc"
-                da = New SqlDataAdapter(sql, con)
-                da.Fill(ds, "loomrolldata")
-                sReportDataSource.Name = "DataSet1_loomrolldata"
-                frmPrint.ReportViewer1.LocalReport.ReportEmbeddedResource = "OHC_Management_Sys.rptLoomRollReport.rdlc"
-                sReportDataSource.Value = ds.Tables(0)
-                frmPrint.ReportViewer1.LocalReport.DataSources.Add(sReportDataSource)
-                frmPrint.ReportViewer1.LocalReport.EnableExternalImages = True
-                con.Close()
-
-                Dim imgCon As New ImageConverter()
-                Dim arrPic As Byte() = DirectCast(imgCon.ConvertTo(pbLogo.Image, GetType(Byte())), Byte())
-                Dim sIMGBASE64 As String = Convert.ToBase64String(arrPic)
-                params(0) = New Microsoft.Reporting.WinForms.ReportParameter("Report_Parameter_0", Format(dtpdt.Value, "dd/MM/yyyy").ToString)
-                params1(0) = New Microsoft.Reporting.WinForms.ReportParameter("Report_Parameter_1", Format(dtpfrom.Value, "dd/MM/yyyy").ToString)
-                params2(0) = New Microsoft.Reporting.WinForms.ReportParameter("Report_Parameter_2", Format(dtpto.Value, "dd/MM/yyyy").ToString)
-                params3(0) = New Microsoft.Reporting.WinForms.ReportParameter("Report_Parameter_3", "Date-wise")
-                params4(0) = New Microsoft.Reporting.WinForms.ReportParameter("Report_Parameter_4", sIMGBASE64)
-
-                frmPrint.ReportViewer1.LocalReport.SetParameters(params)
-                frmPrint.ReportViewer1.LocalReport.SetParameters(params1)
-                frmPrint.ReportViewer1.LocalReport.SetParameters(params2)
-                frmPrint.ReportViewer1.LocalReport.SetParameters(params3)
-                frmPrint.ReportViewer1.LocalReport.SetParameters(params4)
-            Catch ex As Exception
-                con.Close()
-            End Try
-
-            'sort wise
-        ElseIf chkallLoom.Checked = False And chkallSort.Checked = True Then
-            Try
-                con.Open()
-                ds = New DataSet
-                Dim yy As String = dtpfrom.Text.Substring(8, 2)
-                Dim sql As String = "select * from LoomRollBarcodeGeneration where loomno='" & cboLoom.Text & "' and convert(date,edate,104) between convert(date,'" & Format(dtpfrom.Value, "dd/MM/yyyy").ToString & "',104) and convert(date,'" & Format(dtpto.Value, "dd/MM/yyyy").ToString & "',104) order by RollNo desc"
-                da = New SqlDataAdapter(sql, con)
-                da.Fill(ds, "loomrolldata")
-                sReportDataSource.Name = "DataSet1_loomrolldata"
-                frmPrint.ReportViewer1.LocalReport.ReportEmbeddedResource = "BarcodePrintUtiliti.rptLoomRollReport.rdlc"
-                sReportDataSource.Value = ds.Tables(0)
-                frmPrint.ReportViewer1.LocalReport.DataSources.Add(sReportDataSource)
-                frmPrint.ReportViewer1.LocalReport.EnableExternalImages = True
-                con.Close()
-
-                Dim imgCon As New ImageConverter()
-                Dim arrPic As Byte() = DirectCast(imgCon.ConvertTo(pbLogo.Image, GetType(Byte())), Byte())
-                Dim sIMGBASE64 As String = Convert.ToBase64String(arrPic)
-                params(0) = New Microsoft.Reporting.WinForms.ReportParameter("Report_Parameter_0", Format(dtpdt.Value, "dd/MM/yyyy").ToString)
-                params1(0) = New Microsoft.Reporting.WinForms.ReportParameter("Report_Parameter_1", Format(dtpfrom.Value, "dd/MM/yyyy").ToString)
-                params2(0) = New Microsoft.Reporting.WinForms.ReportParameter("Report_Parameter_2", Format(dtpto.Value, "dd/MM/yyyy").ToString)
-                params3(0) = New Microsoft.Reporting.WinForms.ReportParameter("Report_Parameter_3", "Loom No: " & cboLoom.Text.ToUpper.Trim)
-                params4(0) = New Microsoft.Reporting.WinForms.ReportParameter("Report_Parameter_4", sIMGBASE64)
-
-                frmPrint.ReportViewer1.LocalReport.SetParameters(params)
-                frmPrint.ReportViewer1.LocalReport.SetParameters(params1)
-                frmPrint.ReportViewer1.LocalReport.SetParameters(params2)
-                frmPrint.ReportViewer1.LocalReport.SetParameters(params3)
-                frmPrint.ReportViewer1.LocalReport.SetParameters(params4)
-            Catch ex As Exception
-                con.Close()
-            End Try
-
-            'loom wise
-        ElseIf chkallLoom.Checked = True And chkallSort.Checked = False Then
-            Try
-                con.Open()
-                ds = New DataSet
-                Dim yy As String = dtpfrom.Text.Substring(8, 2)
-                Dim sql As String = "select * from LoomRollBarcodeGeneration where sortno=" & cboSort.Text.ToUpper & " and convert(date,edate,104) between convert(date,'" & Format(dtpfrom.Value, "dd/MM/yyyy").ToString & "',104) and convert(date,'" & Format(dtpto.Value, "dd/MM/yyyy").ToString & "',104) order by RollNo desc"
-                da = New SqlDataAdapter(sql, con)
-                da.Fill(ds, "loomrolldata")
-                sReportDataSource.Name = "DataSet1_loomrolldata"
-                frmPrint.ReportViewer1.LocalReport.ReportEmbeddedResource = "BarcodePrintUtiliti.rptLoomRollReport.rdlc"
-                sReportDataSource.Value = ds.Tables(0)
-                frmPrint.ReportViewer1.LocalReport.DataSources.Add(sReportDataSource)
-                frmPrint.ReportViewer1.LocalReport.EnableExternalImages = True
-                con.Close()
-
-                Dim imgCon As New ImageConverter()
-                Dim arrPic As Byte() = DirectCast(imgCon.ConvertTo(pbLogo.Image, GetType(Byte())), Byte())
-                Dim sIMGBASE64 As String = Convert.ToBase64String(arrPic)
-                params(0) = New Microsoft.Reporting.WinForms.ReportParameter("Report_Parameter_0", Format(dtpdt.Value, "dd/MM/yyyy").ToString)
-                params1(0) = New Microsoft.Reporting.WinForms.ReportParameter("Report_Parameter_1", Format(dtpfrom.Value, "dd/MM/yyyy").ToString)
-                params2(0) = New Microsoft.Reporting.WinForms.ReportParameter("Report_Parameter_2", Format(dtpto.Value, "dd/MM/yyyy").ToString)
-                params3(0) = New Microsoft.Reporting.WinForms.ReportParameter("Report_Parameter_3", "Sort No: " & cboSort.Text.ToUpper.Trim)
-                params4(0) = New Microsoft.Reporting.WinForms.ReportParameter("Report_Parameter_4", sIMGBASE64)
-
-                frmPrint.ReportViewer1.LocalReport.SetParameters(params)
-                frmPrint.ReportViewer1.LocalReport.SetParameters(params1)
-                frmPrint.ReportViewer1.LocalReport.SetParameters(params2)
-                frmPrint.ReportViewer1.LocalReport.SetParameters(params3)
-                frmPrint.ReportViewer1.LocalReport.SetParameters(params4)
-            Catch ex As Exception
-                con.Close()
-            End Try
+        If useLoom AndAlso Not useSort Then
+            sql &= " and loomno = @loomno order by RollNo desc"
+            filterLabel = "Loom No: " & loomVal.ToUpper()
+        ElseIf Not useLoom AndAlso useSort Then
+            sql &= " and sortno = @sortno order by RollNo desc"
+            filterLabel = "Sort No: " & sortVal
+        ElseIf useLoom AndAlso useSort Then
+            sql &= " and loomno = @loomno and sortno = @sortno order by RollNo desc"
+            filterLabel = "Loom: " & loomVal.ToUpper() & " | Sort: " & sortVal
+        Else
+            sql &= " order by convert(date,edate,104), RollNo asc"
         End If
-        frmPrint.ReportViewer1.RefreshReport()
-        frmPrint.Show()
+
+        btnreport.Enabled = False
+        Me.Cursor = Cursors.WaitCursor
+
+        Dim bw As New BackgroundWorker()
+        AddHandler bw.DoWork, Sub(s As Object, args As DoWorkEventArgs)
+                                  Using bgCon As New SqlConnection(str)
+                                      Using cmd As New SqlCommand(sql, bgCon)
+                                          cmd.CommandTimeout = 180
+                                          cmd.Parameters.AddWithValue("@from", fromStr)
+                                          cmd.Parameters.AddWithValue("@to", toStr)
+                                          If useLoom Then cmd.Parameters.AddWithValue("@loomno", loomVal)
+                                          If useSort Then cmd.Parameters.AddWithValue("@sortno", sortVal)
+                                          Dim localDs As New DataSet()
+                                          Using localDa As New SqlDataAdapter(cmd)
+                                              localDa.Fill(localDs, "loomrolldata")
+                                          End Using
+                                          args.Result = localDs
+                                      End Using
+                                  End Using
+                              End Sub
+        AddHandler bw.RunWorkerCompleted, Sub(s As Object, args As RunWorkerCompletedEventArgs)
+                                            btnreport.Enabled = True
+                                            Me.Cursor = Cursors.Default
+                                            If args.Error IsNot Nothing Then
+                                                MessageBox.Show("Error generating report: " & args.Error.Message, "Report Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+                                                Return
+                                            End If
+                                            Try
+                                                ds = DirectCast(args.Result, DataSet)
+                                                sReportDataSource.Name = "DataSet1_loomrolldata"
+                                                sReportDataSource.Value = ds.Tables(0)
+                                                frmPrint.ReportViewer1.LocalReport.DataSources.Clear()
+                                                frmPrint.ReportViewer1.LocalReport.ReportEmbeddedResource = "OHC_Management_Sys.rptLoomRollReport.rdlc"
+                                                frmPrint.ReportViewer1.LocalReport.DataSources.Add(sReportDataSource)
+                                                frmPrint.ReportViewer1.LocalReport.EnableExternalImages = True
+
+                                                Dim imgCon As New ImageConverter()
+                                                Dim arrPic As Byte() = DirectCast(imgCon.ConvertTo(pbLogo.Image, GetType(Byte())), Byte())
+                                                Dim sIMGBASE64 As String = Convert.ToBase64String(arrPic)
+                                                params(0) = New Microsoft.Reporting.WinForms.ReportParameter("Report_Parameter_0", dtStr)
+                                                params1(0) = New Microsoft.Reporting.WinForms.ReportParameter("Report_Parameter_1", fromStr)
+                                                params2(0) = New Microsoft.Reporting.WinForms.ReportParameter("Report_Parameter_2", toStr)
+                                                params3(0) = New Microsoft.Reporting.WinForms.ReportParameter("Report_Parameter_3", filterLabel)
+                                                params4(0) = New Microsoft.Reporting.WinForms.ReportParameter("Report_Parameter_4", sIMGBASE64)
+
+                                                frmPrint.ReportViewer1.LocalReport.SetParameters(params)
+                                                frmPrint.ReportViewer1.LocalReport.SetParameters(params1)
+                                                frmPrint.ReportViewer1.LocalReport.SetParameters(params2)
+                                                frmPrint.ReportViewer1.LocalReport.SetParameters(params3)
+                                                frmPrint.ReportViewer1.LocalReport.SetParameters(params4)
+                                                frmPrint.ReportViewer1.RefreshReport()
+                                                frmPrint.Show()
+                                            Catch ex As Exception
+                                                MessageBox.Show("Error rendering report: " & ex.Message, "Report Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+                                            End Try
+                                        End Sub
+        bw.RunWorkerAsync()
     End Sub
 
     Private Sub chkallLoom_CheckedChanged(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles chkallLoom.CheckedChanged
