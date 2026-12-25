@@ -9,3 +9,8 @@
 # Intermediate build artifacts
 **/obj/
 *.cache
+
+# Local reference folders (not pushed)
+gradle-8.11.1-bin/
+gradle-8.11.1-bin.zip
+ohcdata/

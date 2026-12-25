@@ -1,4 +1,4 @@
-﻿Imports System.Data.Sql
+Imports System.Data.Sql
 Imports System.Data.SqlClient
 Imports ModbusTCP
 Imports System.IO
@@ -79,21 +79,27 @@ Public Class Form1
         End Try
     End Sub
 
+    Dim ii As Integer = 0
     Public Sub DEV_PING()
         While True
-            Threading.Thread.Sleep(100)
+            Threading.Thread.Sleep(300)
             If DEVIP <> "" Then
                 Try
                     If My.Computer.Network.Ping(DEVIP) Then
                         EMG = "0"
+                        ii = 0
                     Else
-                        EMG = "1"
-                        OH_EMERGENCY_STOP()
-                        Dim str As StreamWriter = New StreamWriter(AppDomain.CurrentDomain.BaseDirectory & "\func_log.txt", True)
-                        str.WriteLine("emergency called from DEV_PING" & Date.Now.ToString("dd/MM/yyyy HH:mm:ss"))
-                        str.Flush()
-                        str.Close()
-
+                        ii += 1
+                        If ii >= 100 Then
+                            EMG = "1"
+                            ii = 0
+                            OH_EMERGENCY_STOP()
+                            DEVIP = ""
+                            Dim str As StreamWriter = New StreamWriter(AppDomain.CurrentDomain.BaseDirectory & "\func_log.txt", True)
+                            str.WriteLine("emergency called from DEV_PING" & Date.Now.ToString("dd/MM/yyyy HH:mm:ss"))
+                            str.Flush()
+                            str.Close()
+                        End If
                     End If
                 Catch ex As Exception
 
@@ -175,6 +181,8 @@ LFT1:   Try
             Cdata = GetDataCOILS(5, LWCdata)
             MBmaster.WriteMultipleCoils(ID, unit, StartAddress, Convert.ToByte(5), Cdata)
             MBmaster.disconnect()
+            DEVIP = ""
+            ii = 0
 
             'If My.Computer.Network.Ping("192.168.40.92") Then
             'Else
@@ -214,6 +222,8 @@ RHT1:   Try
             Cdata = GetDataCOILS(5, LWCdata)
             MBmaster.WriteMultipleCoils(ID, unit, StartAddress, Convert.ToByte(5), Cdata)
             MBmaster.disconnect()
+            DEVIP = ""
+            ii = 0
 
             'If My.Computer.Network.Ping("192.168.40.92") Then
             'Else
@@ -253,6 +263,8 @@ BRK1:   Try
             Cdata = GetDataCOILS(5, LWCdata)
             MBmaster.WriteMultipleCoils(ID, unit, StartAddress, Convert.ToByte(5), Cdata)
             MBmaster.disconnect()
+            DEVIP = ""
+            ii = 0
 
             'If My.Computer.Network.Ping("192.168.40.92") Then
             'Else
@@ -353,6 +365,8 @@ EMG1:   Try
             Cdata = GetDataCOILS(5, LWCdata)
             MBmaster.WriteMultipleCoils(ID, unit, StartAddress, Convert.ToByte(5), Cdata)
             MBmaster.disconnect()
+            DEVIP = ""
+            ii = 0
         Catch ex As Exception
             'Dim strL As StreamWriter = New StreamWriter(AppDomain.CurrentDomain.BaseDirectory & "\LEFTERR.txt", True)
             'strL.WriteLine(ex.Message)
@@ -720,19 +734,20 @@ EMG1:   Try
                 Dim networkStream As NetworkStream =
                                         clientSocket.GetStream()
                 Dim bytesFrom(20) As Byte
-                networkStream.Read(bytesFrom, 0, bytesFrom.Length)
+                Dim bytesRead As Integer = networkStream.Read(bytesFrom, 0, bytesFrom.Length)
                 Dim dataFromClient As String =
-                        System.Text.Encoding.ASCII.GetString(bytesFrom)
+                        System.Text.Encoding.ASCII.GetString(bytesFrom, 0, bytesRead)
                 Dim b As String = dataFromClient
                 Dim Dist1 As Integer = 0
                 Dim Dist2 As Integer = 0
                 EMG = "0"
+                ii = 0
                 FPOS = 0
                 OH_BRAKE()
                 If (b.Contains(":")) Then
                     Dim arr() = b.Split(":")
-                    FPOS = Convert.ToInt32(arr(0).Trim)
-                    DEVIP = arr(1).ToString.Trim
+                    FPOS = Convert.ToInt32(arr(0).Trim(Chr(0), " "c, ControlChars.Cr, ControlChars.Lf))
+                    DEVIP = arr(1).ToString.Trim(Chr(0), " "c, ControlChars.Cr, ControlChars.Lf)
                 End If
                 clientSocket.Close()
 

@@ -1,4 +1,4 @@
-﻿Imports System.Data.Sql
+Imports System.Data.Sql
 Imports System.Data.SqlClient
 Imports ModbusTCP
 Imports System.IO
@@ -83,6 +83,7 @@ Public Class Form1
                     Else
                         EMG = "1"
                         OH_EMERGENCY_STOP()
+                        DEVIP = ""
                     End If
                 Catch ex As Exception
 
@@ -168,6 +169,7 @@ LFT1:   Try
             Cdata = GetDataCOILS(5, LWCdata)
             MBmaster.WriteMultipleCoils(ID, unit, StartAddress, Convert.ToByte(5), Cdata)
             MBmaster.disconnect()
+            DEVIP = ""
 
             'If My.Computer.Network.Ping("192.168.0.93") Then
             'Else
@@ -207,6 +209,7 @@ RHT1:   Try
             Cdata = GetDataCOILS(5, LWCdata)
             MBmaster.WriteMultipleCoils(ID, unit, StartAddress, Convert.ToByte(5), Cdata)
             MBmaster.disconnect()
+            DEVIP = ""
 
             'If My.Computer.Network.Ping("192.168.0.93") Then
             'Else
@@ -246,6 +249,7 @@ BRK1:   Try
             Cdata = GetDataCOILS(5, LWCdata)
             MBmaster.WriteMultipleCoils(ID, unit, StartAddress, Convert.ToByte(5), Cdata)
             MBmaster.disconnect()
+            DEVIP = ""
 
             'If My.Computer.Network.Ping("192.168.0.93") Then
             'Else
@@ -347,6 +351,7 @@ EMG1:   Try
             Cdata = GetDataCOILS(5, LWCdata)
             MBmaster.WriteMultipleCoils(ID, unit, StartAddress, Convert.ToByte(5), Cdata)
             MBmaster.disconnect()
+            DEVIP = ""
         Catch ex As Exception
             MBmaster.disconnect()
             GoTo EMG1
@@ -888,9 +893,9 @@ EMG1:   Try
                 Dim networkStream As NetworkStream = _
                                         clientSocket.GetStream()
                 Dim bytesFrom(30) As Byte
-                networkStream.Read(bytesFrom, 0, bytesFrom.Length)
+                Dim bytesRead As Integer = networkStream.Read(bytesFrom, 0, bytesFrom.Length)
                 Dim dataFromClient As String = _
-                        System.Text.Encoding.ASCII.GetString(bytesFrom)
+                        System.Text.Encoding.ASCII.GetString(bytesFrom, 0, bytesRead)
                 Dim b As String = dataFromClient
                 Dim Dist1 As Integer = 0
                 Dim Dist2 As Integer = 0
@@ -899,8 +904,8 @@ EMG1:   Try
                 OH_BRAKE()
                 If (b.Contains(":")) Then
                     Dim arr() = b.Split(":")
-                    FPOS = Convert.ToInt32(arr(0).Trim)
-                    DEVIP = arr(1).ToString.Trim
+                    FPOS = Convert.ToInt32(arr(0).Trim(Chr(0), " "c, ControlChars.Cr, ControlChars.Lf))
+                    DEVIP = arr(1).ToString.Trim(Chr(0), " "c, ControlChars.Cr, ControlChars.Lf)
                 End If
 
                 clientSocket.Close()
