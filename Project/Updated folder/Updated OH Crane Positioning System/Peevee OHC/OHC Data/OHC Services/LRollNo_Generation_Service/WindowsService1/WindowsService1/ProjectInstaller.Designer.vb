@@ -1,4 +1,4 @@
-﻿<System.ComponentModel.RunInstaller(True)> Partial Class ProjectInstaller
+<System.ComponentModel.RunInstaller(True)> Partial Class ProjectInstaller
     Inherits System.Configuration.Install.Installer
 
     'Installer overrides dispose to clean up the component list.
@@ -33,6 +33,7 @@
         'ServiceInstaller1
         '
         Me.ServiceInstaller1.ServiceName = "LRollNo_SERV"
+        Me.ServiceInstaller1.StartType = System.ServiceProcess.ServiceStartMode.Automatic
         '
         'ProjectInstaller
         '
