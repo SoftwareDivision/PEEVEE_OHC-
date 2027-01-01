@@ -1,4 +1,4 @@
-﻿Imports System.Data.Sql
+Imports System.Data.Sql
 Imports System.Data.SqlClient
 Imports ModbusTCP
 Imports System.IO
@@ -151,6 +151,7 @@ DN1:    Try
     End Function
 
     Public Sub OH_BRAKE()
+        DEVIP = ""
 BRK1:   Try
             MBmaster.disconnect()
             MBmaster.connect("192.168.40.93", 502)
@@ -173,65 +174,76 @@ BRK1:   Try
         End Try
     End Sub
 
+    Private Sub EnsureOpen(ByVal conn As SqlConnection)
+        If conn IsNot Nothing AndAlso conn.State <> ConnectionState.Open Then
+            conn.Open()
+        End If
+    End Sub
+
     Public Sub OH_STOP()
+        DEVIP = ""
         Try
             'send stop command
             'update database
+            Dim rf As SqlDataReader = Nothing
             Try
-                'Dim q9 As String = "update Manual_OHOperation set Oper='S' where OHCrane='A'"
-                'Dim com9 = New SqlCommand(q9, con27)
-                'com9.ExecuteNonQuery()
-
-                'Dim q10 = "update OHOperation_Command set Oper='S' where OHCrane='A'"
-                'Dim com10 = New SqlCommand(q10, con28)
-                'com10.ExecuteNonQuery()
-
+                EnsureOpen(con29)
                 Dim reqID As Integer = 0
                 Dim qf As String = "select OHCrane,OHTrack,LPS_From,LPS_From_No,L_UL_From,LPS_To,LPS_To_No,L_UL_To,ipaddress,port,reqdt,reqtime,deviceID,Operator,requestid from OHRequest_Queue_Data where OHCrane='A' and OHTrack='1'"
                 Dim cf = New SqlCommand(qf, con29)
-                Dim rf = cf.ExecuteReader
+                rf = cf.ExecuteReader
                 If rf.Read Then
                     reqID = rf.GetValue(14)
                     Dim qq = "insert into OHCompleted_Request_Data(OHCrane,OHTrack,LPS_From,LPS_From_No,L_UL_From,LPS_To,LPS_To_No,L_UL_To,ipaddress,port,reqdt,reqtime,deviceID,Operator,cdate,ctime) values('" & rf.GetValue(0).ToString.Trim & "','" & rf.GetValue(1).ToString.Trim & "','" & rf.GetValue(2).ToString.Trim & "','" & rf.GetValue(3).ToString.Trim & "','" & rf.GetValue(4).ToString.Trim & "','" & rf.GetValue(5).ToString.Trim & "','" & rf.GetValue(6).ToString.Trim & "','" & rf.GetValue(7).ToString.Trim & "','" & rf.GetValue(8).ToString.Trim & "'," & rf.GetValue(9) & ",'" & rf.GetValue(10).ToString.Trim & "','" & rf.GetValue(11).ToString.Trim & "','" & rf.GetValue(12).ToString.Trim & "','" & rf.GetValue(13).ToString.Trim & "','" & Date.Now.Date & "','" & Date.Now.TimeOfDay.ToString.Substring(0, 8) & "')"
+                    EnsureOpen(con30)
                     com = New SqlCommand(qq, con30)
                     com.ExecuteNonQuery()
 
-                    'Dim str As StreamWriter = New StreamWriter(AppDomain.CurrentDomain.BaseDirectory & "\Delete.txt", True)
-                    'str.WriteLine(reqID)
-                    'str.Flush()
-                    'str.Close()
-
                     Try
+                        EnsureOpen(con31)
                         Dim qk = "delete from OHRequest_Queue_Data where requestid=" & reqID & " and OHCrane='A'"
                         Dim comk = New SqlCommand(qk, con31)
                         comk.ExecuteNonQuery()
 
+                        EnsureOpen(con32)
                         Dim qrk = "delete from OHOperate_Request_Data where OHCrane='A'"
                         Dim cck = New SqlCommand(qrk, con32)
                         cck.ExecuteNonQuery()
                     Catch ex As Exception
-
+                        WriteStopError("OH_STOP delete error: " & ex.Message)
                     End Try
 
                     Try
+                        EnsureOpen(con55)
                         Dim qy = "update OHStatus_Data set status='0',statusCode='I' where OHCrane='A' and OHTrack='1'"
                         Dim comy = New SqlCommand(qy, con55)
                         comy.ExecuteNonQuery()
                     Catch ex As Exception
-                        Dim str22 As StreamWriter = New StreamWriter(AppDomain.CurrentDomain.BaseDirectory & "\STOP.txt", True)
-                        str22.WriteLine(ex.Message)
-                        str22.Flush()
-                        str22.Close()
+                        WriteStopError("OH_STOP status error: " & ex.Message)
                     End Try
                 End If
-                rf.Close()
             Catch ex As Exception
+                WriteStopError("OH_STOP error: " & ex.Message)
+            Finally
+                If rf IsNot Nothing AndAlso Not rf.IsClosed Then rf.Close()
             End Try
         Catch ex As Exception
+            WriteStopError("OH_STOP outer error: " & ex.Message)
+        End Try
+    End Sub
+
+    Private Sub WriteStopError(ByVal msg As String)
+        Try
+            Dim str22 As StreamWriter = New StreamWriter(AppDomain.CurrentDomain.BaseDirectory & "\ERROR_SS.txt", True)
+            str22.WriteLine(DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") & " - " & msg)
+            str22.Flush()
+            str22.Close()
+        Catch
         End Try
     End Sub
 
     Public Sub OH_EMERGENCY_STOP()
+        DEVIP = ""
 EMGS1:  Try
             MBmaster.disconnect()
             MBmaster.connect("192.168.40.93", 502)
@@ -419,19 +431,33 @@ EMGS1:  Try
     Dim check As String = "0"
 
     Public Sub DEV_PING()
+        Dim failCount As Integer = 0
         While True
             Threading.Thread.Sleep(1000)
-            If DEVIP <> "" Then
+            Dim ip As String = DEVIP.Trim().TrimEnd(Chr(0))
+            If ip <> "" Then
                 Try
-                    If My.Computer.Network.Ping(DEVIP) Then
+                    If My.Computer.Network.Ping(ip, 500) Then
+                        failCount = 0
                         check = "0"
                     Else
+                        failCount += 1
+                        If failCount >= 5 Then
+                            failCount = 0
+                            check = "1"
+                            OH_BRAKE()
+                        End If
+                    End If
+                Catch ex As Exception
+                    failCount += 1
+                    If failCount >= 5 Then
+                        failCount = 0
                         check = "1"
                         OH_BRAKE()
                     End If
-                Catch ex As Exception
-
                 End Try
+            Else
+                failCount = 0
             End If
         End While
     End Sub
@@ -442,14 +468,15 @@ EMGS1:  Try
             Dim networkStream As NetworkStream = _
                                     clientSocket.GetStream()
             Dim bytesFrom(20) As Byte
-            networkStream.Read(bytesFrom, 0, bytesFrom.Length)
+            Dim bytesRead As Integer = networkStream.Read(bytesFrom, 0, bytesFrom.Length)
+            If bytesRead <= 0 Then Return
             Dim dataFromClient As String = _
-                    System.Text.Encoding.ASCII.GetString(bytesFrom)
+                    System.Text.Encoding.ASCII.GetString(bytesFrom, 0, bytesRead)
             Dim b As String = dataFromClient
             DEVIP = ""
             If b.Contains(":") Then
                 Dim arr() = b.Split(":")
-                DEVIP = arr(1).ToString.Trim
+                DEVIP = arr(1).ToString.Trim().TrimEnd(Chr(0))
                 check = ""
                 b = arr(0).Substring(0, 1)
             End If

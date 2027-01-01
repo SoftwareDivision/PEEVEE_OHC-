@@ -1,4 +1,4 @@
-﻿Imports System.Data.Sql
+Imports System.Data.Sql
 Imports System.Data.SqlClient
 Imports ModbusTCP
 Imports System.IO
@@ -50,6 +50,9 @@ Public Class Form1
             CON3.Close()
             CON3.Open()
 
+            Dim cmdInit As New SqlCommand("update Man_Service_Status set Status = '1' where Crane = 'C'", con1)
+            cmdInit.ExecuteNonQuery()
+
             serverSocket.Start()
 
             thL = New Threading.Thread(AddressOf OH_DEST_POS)
@@ -72,26 +75,33 @@ Public Class Form1
         End Try
     End Sub
 
+    Dim ii As Integer = 0
     Public Sub DEV_PING()
         While True
-            Threading.Thread.Sleep(100)
+            Threading.Thread.Sleep(300)
             If DEVIP <> "" Then
                 Try
                     If My.Computer.Network.Ping(DEVIP) Then
                         EMG = "0"
+                        ii = 0
                     Else
-                        EMG = "1"
-                        OH_EMERGENCY_STOP()
-                        'Dim str As StreamWriter = New StreamWriter(AppDomain.CurrentDomain.BaseDirectory & "\func_log.txt", True)
-                        'str.WriteLine("emergency called from DEV_PING" & Date.Now.ToString("dd/MM/yyyy HH:mm:ss"))
-                        'str.Flush()
-                        'str.Close()
+                        ii += 1
+                        If ii >= 100 Then
+                            EMG = "1"
+                            ii = 0
+                            OH_EMERGENCY_STOP()
+                            DEVIP = ""
+                            Dim str As StreamWriter = New StreamWriter(AppDomain.CurrentDomain.BaseDirectory & "\func_log.txt", True)
+                            str.WriteLine("emergency called from DEV_PING " & Date.Now.ToString("dd/MM/yyyy HH:mm:ss"))
+                            str.Flush()
+                            str.Close()
+                        End If
                     End If
                 Catch ex As Exception
-                    'Dim str As StreamWriter = New StreamWriter(AppDomain.CurrentDomain.BaseDirectory & "\func_log.txt", True)
-                    'str.WriteLine(ex.Message & " error from  DEV_PING" & Date.Now.ToString("dd/MM/yyyy HH:mm:ss"))
-                    'str.Flush()
-                    'str.Close()
+                    Dim str As StreamWriter = New StreamWriter(AppDomain.CurrentDomain.BaseDirectory & "\func_log.txt", True)
+                    str.WriteLine(ex.Message & " error from DEV_PING " & Date.Now.ToString("dd/MM/yyyy HH:mm:ss"))
+                    str.Flush()
+                    str.Close()
                 End Try
             End If
         End While
@@ -181,13 +191,6 @@ RHT1:   Try
 
     Public Sub OH_BRAKE()
 BRK1:   Try
-            If My.Computer.Network.Ping("192.168.40.91") Then
-            Else
-                'OH_BRAKE()
-                'GoTo BRK1
-                Exit Sub
-
-            End If
             MBmaster.disconnect()
             MBmaster.connect("192.168.40.91", 502)
             Dim ID As UShort = 6
@@ -352,6 +355,19 @@ BRK1:   Try
             Cdata = GetDataCOILS(5, LWCdata)
             MBmaster.WriteMultipleCoils(ID, unit, StartAddress, Convert.ToByte(5), Cdata)
             MBmaster.disconnect()
+            DEVIP = ""
+            ii = 0
+            Try
+                If con1 IsNot Nothing AndAlso con1.ConnectionString <> "" Then
+                    Using emgCon As New SqlConnection(con1.ConnectionString)
+                        emgCon.Open()
+                        Using emgCmd As New SqlCommand("update OHStatus_Data set status='0',statusCode='I' where OHCrane='C'", emgCon)
+                            emgCmd.ExecuteNonQuery()
+                        End Using
+                    End Using
+                End If
+            Catch
+            End Try
 
         Catch ex As Exception
             'Dim strL As StreamWriter = New StreamWriter(AppDomain.CurrentDomain.BaseDirectory & "\LEFTERR.txt", True)
@@ -389,12 +405,13 @@ BRK1:   Try
                             'tmr_R.Enabled = False
 
                             Try
+                                If con1.State <> ConnectionState.Open Then con1.Open()
                                 Dim q As String = "update OH_ManualOper_Status set manualSt='1' where OHC='C'"
                                 Dim com = New SqlCommand(q, con1)
                                 com.ExecuteNonQuery()
-                                Exit While
                             Catch ex As Exception
                             End Try
+                            Exit While
 
                         ElseIf CRPOS < FPOS Then
 
@@ -436,7 +453,7 @@ BRK1:   Try
                             'break point
                         ElseIf CRPOS > FPOS Then
 
-                            If FPOS - CRPOS = 250 Then
+                            If (CRPOS - FPOS) <= 5000 Then
                                 Dim str1 As StreamWriter = New StreamWriter(AppDomain.CurrentDomain.BaseDirectory & "\LEFT_GTBR_READ.txt", True)
                                 str1.WriteLine(CRPOS & "  " & Date.Now.Date & " " & Date.Now.TimeOfDay.ToString)
                                 str1.Flush()
@@ -452,13 +469,13 @@ BRK1:   Try
                                 FPOS = 0
 
                                 Try
+                                    If con1.State <> ConnectionState.Open Then con1.Open()
                                     Dim q As String = "update OH_ManualOper_Status set manualSt='1' where OHC='C'"
                                     Dim com = New SqlCommand(q, con1)
                                     com.ExecuteNonQuery()
-                                    Exit While
-
                                 Catch ex As Exception
                                 End Try
+                                Exit While
                             Else
                                 Dim str1 As StreamWriter = New StreamWriter(AppDomain.CurrentDomain.BaseDirectory & "\LEFT_READ.txt", True)
                                 str1.WriteLine(CRPOS & "  " & Date.Now.Date & " " & Date.Now.TimeOfDay.ToString)
@@ -553,12 +570,13 @@ BRK1:   Try
                             'str.Close()
                             FPOS = 0
                             Try
+                                If con1.State <> ConnectionState.Open Then con1.Open()
                                 Dim q As String = "update OH_ManualOper_Status set manualSt='1' where OHC='C'"
                                 Dim com = New SqlCommand(q, con1)
                                 com.ExecuteNonQuery()
-                                Exit While
                             Catch ex As Exception
                             End Try
+                            Exit While
 
                         ElseIf CRPOS > FPOS Then
 
@@ -599,7 +617,7 @@ BRK1:   Try
 
                             'Break point
                         ElseIf CRPOS < FPOS Then
-                            If CRPOS - FPOS = 250 Then
+                            If (FPOS - CRPOS) <= 5000 Then
                                 Dim str1 As StreamWriter = New StreamWriter(AppDomain.CurrentDomain.BaseDirectory & "\LEFT_GTBR_READ.txt", True)
                                 str1.WriteLine(CRPOS & "  " & Date.Now.Date & " " & Date.Now.TimeOfDay.ToString)
                                 str1.Flush()
@@ -613,13 +631,13 @@ BRK1:   Try
                                 FPOS = 0
 
                                 Try
+                                    If con1.State <> ConnectionState.Open Then con1.Open()
                                     Dim q As String = "update OH_ManualOper_Status set manualSt='1' where OHC='C'"
                                     Dim com = New SqlCommand(q, con1)
                                     com.ExecuteNonQuery()
-                                    Exit While
-
                                 Catch ex As Exception
                                 End Try
+                                Exit While
                             Else
                                 Dim str1 As StreamWriter = New StreamWriter(AppDomain.CurrentDomain.BaseDirectory & "\LEFT_READ.txt", True)
                                 str1.WriteLine(CRPOS & "  " & Date.Now.Date & " " & Date.Now.TimeOfDay.ToString)
@@ -722,19 +740,20 @@ BRK1:   Try
                 Dim networkStream As NetworkStream =
                                         clientSocket.GetStream()
                 Dim bytesFrom(30) As Byte
-                networkStream.Read(bytesFrom, 0, bytesFrom.Length)
+                Dim bytesRead As Integer = networkStream.Read(bytesFrom, 0, bytesFrom.Length)
                 Dim dataFromClient As String =
-                        System.Text.Encoding.ASCII.GetString(bytesFrom)
+                        System.Text.Encoding.ASCII.GetString(bytesFrom, 0, bytesRead)
                 Dim b As String = dataFromClient
                 Dim Dist1 As Integer = 0
                 Dim Dist2 As Integer = 0
                 EMG = "0"
+                ii = 0
                 FPOS = 0
                 OH_BRAKE()
                 If (b.Contains(":")) Then
                     Dim arr() = b.Split(":")
-                    FPOS = Convert.ToInt32(arr(0).Trim)
-                    DEVIP = arr(1).ToString.Trim
+                    FPOS = Convert.ToInt32(arr(0).Trim(Chr(0), " "c, ControlChars.Cr, ControlChars.Lf))
+                    DEVIP = arr(1).ToString.Trim(Chr(0), " "c, ControlChars.Cr, ControlChars.Lf)
                 End If
                 clientSocket.Close()
 

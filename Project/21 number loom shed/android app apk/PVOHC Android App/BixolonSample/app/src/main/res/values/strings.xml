@@ -1,0 +1,35 @@
+<resources>
+    <string name="app_name">OHC CONTROLLER</string>
+    <string name="Text">BARCODE_PRINTING</string>
+    <string name="PDF_Image">BARCODE_REPRINTING</string>
+    <string name="Barcode">SORT_MASTER</string>
+    <string name="PageMode">Page Mode</string>
+    <string name="DirectIO">Direct I/O</string>
+    <string name="MSR">MSR</string>
+    <string name="SCR">SCR</string>
+    <string name="CashDrawer">Cash Drawer</string>
+    <string name="ETC">Etc.</string>
+    <string name="CMSG">Processing...</string>
+
+    <string-array name="names">
+        <item>123</item>
+        <item>456</item>
+        <item>789</item>
+        <item>124</item>
+        <item>458</item>
+    </string-array>
+    <string-array name="operation">
+        <item>LOAD</item>
+        <item>UNLOAD</item>
+    </string-array>
+    <string-array name="number">
+        <item>AS1</item>
+        <item>BS1</item>
+        <item>CS1</item>
+    </string-array>
+    <string-array name="craneselect">
+        <item>A</item>
+        <item>B</item>
+        <item>C</item>
+    </string-array>
+</resources>

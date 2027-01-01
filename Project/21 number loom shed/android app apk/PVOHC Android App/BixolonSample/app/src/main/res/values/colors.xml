@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#3F51B5</color>
+    <color name="colorPrimaryDark">#80D0FF</color>
+    <color name="colorAccent">#FF4081</color>
+    <color name="lightBlue">#98D1D3</color>
+    <color name="black">#000000</color>
+    <color name="darkblue">#10141d</color>
+    <color name="spinner">#9E9A87</color>
+
+</resources>

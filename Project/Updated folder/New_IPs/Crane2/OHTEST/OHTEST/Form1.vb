@@ -52,6 +52,9 @@ Public Class Form1
             CON3.Close()
             CON3.Open()
 
+            Dim cmdInit As New SqlCommand("update Man_Service_Status set Status = '1' where Crane = 'B'", con1)
+            cmdInit.ExecuteNonQuery()
+
             serverSocket.Start()
             'serverSocket1.Start()
 
@@ -242,12 +245,6 @@ RHT1:   Try
 
     Public Sub OH_BRAKE()
 BRK1:   Try
-            If My.Computer.Network.Ping("192.168.40.92") Then
-            Else
-                'OH_BRAKE()
-                'GoTo BRK1
-                Exit Sub
-            End If
             MBmaster.disconnect()
             MBmaster.connect("192.168.40.92", 502)
             Dim ID As UShort = 6
@@ -367,6 +364,17 @@ EMG1:   Try
             MBmaster.disconnect()
             DEVIP = ""
             ii = 0
+            Try
+                If con1 IsNot Nothing AndAlso con1.ConnectionString <> "" Then
+                    Using emgCon As New SqlConnection(con1.ConnectionString)
+                        emgCon.Open()
+                        Using emgCmd As New SqlCommand("update OHStatus_Data set status='0',statusCode='I' where OHCrane='B'", emgCon)
+                            emgCmd.ExecuteNonQuery()
+                        End Using
+                    End Using
+                End If
+            Catch
+            End Try
         Catch ex As Exception
             'Dim strL As StreamWriter = New StreamWriter(AppDomain.CurrentDomain.BaseDirectory & "\LEFTERR.txt", True)
             'strL.WriteLine(ex.Message)
@@ -402,13 +410,13 @@ EMG1:   Try
                             'tmr_R.Enabled = False
 
                             Try
+                                If con1.State <> ConnectionState.Open Then con1.Open()
                                 Dim q As String = "update OH_ManualOper_Status set manualSt='1' where OHC='B'"
                                 Dim com = New SqlCommand(q, con1)
                                 com.ExecuteNonQuery()
-                                Exit While
-
                             Catch ex As Exception
                             End Try
+                            Exit While
 
                         ElseIf CRPOS > FPOS Then
                             If CRPOS < (FPOS + 250) Then
@@ -427,13 +435,13 @@ EMG1:   Try
                                 FPOS = 0
 
                                 Try
+                                    If con1.State <> ConnectionState.Open Then con1.Open()
                                     Dim q As String = "update OH_ManualOper_Status set manualSt='1' where OHC='B'"
                                     Dim com = New SqlCommand(q, con1)
                                     com.ExecuteNonQuery()
-                                    Exit While
-
                                 Catch ex As Exception
                                 End Try
+                                Exit While
                             Else
                                 Dim str1 As StreamWriter = New StreamWriter(AppDomain.CurrentDomain.BaseDirectory & "\LEFT_READ.txt", True)
                                 str1.WriteLine(CRPOS & "  " & Date.Now.Date & " " & Date.Now.TimeOfDay.ToString)
@@ -450,7 +458,7 @@ EMG1:   Try
 
                             'BRAKE point
                         ElseIf CRPOS < FPOS Then
-                            If CRPOS - FPOS = 250 Then
+                            If (FPOS - CRPOS) <= 5000 Then
                                 Dim str1 As StreamWriter = New StreamWriter(AppDomain.CurrentDomain.BaseDirectory & "\LEFT_GTBR_READ.txt", True)
                                 str1.WriteLine(CRPOS & "  " & Date.Now.Date & " " & Date.Now.TimeOfDay.ToString)
                                 str1.Flush()
@@ -465,13 +473,13 @@ EMG1:   Try
                                 FPOS = 0
 
                                 Try
+                                    If con1.State <> ConnectionState.Open Then con1.Open()
                                     Dim q As String = "update OH_ManualOper_Status set manualSt='1' where OHC='B'"
                                     Dim com = New SqlCommand(q, con1)
                                     com.ExecuteNonQuery()
-                                    Exit While
-
                                 Catch ex As Exception
                                 End Try
+                                Exit While
                             Else
                                 Dim str1 As StreamWriter = New StreamWriter(AppDomain.CurrentDomain.BaseDirectory & "\LEFT_READ.txt", True)
                                 str1.WriteLine(CRPOS & "  " & Date.Now.Date & " " & Date.Now.TimeOfDay.ToString)
@@ -560,13 +568,13 @@ EMG1:   Try
 
                             FPOS = 0
                             Try
+                                If con1.State <> ConnectionState.Open Then con1.Open()
                                 Dim q As String = "update OH_ManualOper_Status set manualSt='1' where OHC='B'"
                                 Dim com = New SqlCommand(q, con1)
                                 com.ExecuteNonQuery()
-                                Exit While
-
                             Catch ex As Exception
                             End Try
+                            Exit While
 
                         ElseIf CRPOS < FPOS Then
 
@@ -586,13 +594,13 @@ EMG1:   Try
                                 FPOS = 0
 
                                 Try
+                                    If con1.State <> ConnectionState.Open Then con1.Open()
                                     Dim q As String = "update OH_ManualOper_Status set manualSt='1' where OHC='B'"
                                     Dim com = New SqlCommand(q, con1)
                                     com.ExecuteNonQuery()
-                                    Exit While
-
                                 Catch ex As Exception
                                 End Try
+                                Exit While
                             Else
                                 Dim str1 As StreamWriter = New StreamWriter(AppDomain.CurrentDomain.BaseDirectory & "\RIGHT_READ.txt", True)
                                 str1.WriteLine(CRPOS & "  " & Date.Now.Date & " " & Date.Now.TimeOfDay.ToString)
@@ -609,7 +617,7 @@ EMG1:   Try
                             'BRAKE point
                         ElseIf CRPOS > FPOS Then
 
-                            If FPOS - CRPOS = 250 Then
+                            If (CRPOS - FPOS) <= 5000 Then
                                 Dim str1 As StreamWriter = New StreamWriter(AppDomain.CurrentDomain.BaseDirectory & "\LEFT_GTBR_READ.txt", True)
                                 str1.WriteLine(CRPOS & "  " & Date.Now.Date & " " & Date.Now.TimeOfDay.ToString)
                                 str1.Flush()
@@ -623,13 +631,13 @@ EMG1:   Try
                                 FPOS = 0
 
                                 Try
+                                    If con1.State <> ConnectionState.Open Then con1.Open()
                                     Dim q As String = "update OH_ManualOper_Status set manualSt='1' where OHC='B'"
                                     Dim com = New SqlCommand(q, con1)
                                     com.ExecuteNonQuery()
-                                    Exit While
-
                                 Catch ex As Exception
                                 End Try
+                                Exit While
                             Else
                                 Dim str1 As StreamWriter = New StreamWriter(AppDomain.CurrentDomain.BaseDirectory & "\LEFT_READ.txt", True)
                                 str1.WriteLine(CRPOS & "  " & Date.Now.Date & " " & Date.Now.TimeOfDay.ToString)

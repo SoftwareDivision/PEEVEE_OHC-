@@ -541,176 +541,17 @@ public class afterRollDoffing extends AppCompatActivity {
                                     stupd.executeUpdate(qrupd);
 
                                     //send pos to server appln
-                                    if(OH.equals("A"))
+                                    if(OH.equals("A") || OH.equals("B") || OH.equals("C"))
                                     {
-                                        Socket s=new Socket("192.168.40.20",6000);
+                                        int cranePort = OH.equals("A") ? 6000 : (OH.equals("B") ? 7000 : 5000);
+                                        Socket s=new Socket("192.168.40.20",cranePort);
                                         PrintWriter pw=new PrintWriter(s.getOutputStream());
                                         pw.write(POS+":"+devip);
                                         pw.flush();
                                         pw.close();
                                         s.close();
                                         POS="";
-                                        try
-                                        {
-                                            String q1 = "select manualSt from OH_ManualOper_Status where OHC='A'";
-                                            Statement st1=con.createStatement();
-                                            while (true)
-                                            {
-                                                ResultSet rs=st1.executeQuery(q1);
-                                                if(rs.next())
-                                                {
-                                                    String manual=rs.getString(1);
-                                                    if(manual.equals("1"))
-                                                    {
-                                                        String qre1="select * from OHRequest_Queue_Data where OHCrane='A'";
-                                                        Statement stre1=con.createStatement();
-                                                        ResultSet rtre1=stre1.executeQuery(qre1);
-                                                        if(rtre1.next())
-                                                        {
-                                                            STATUS="I";
-                                                            isSuccess=true;
-                                                            rtre1.close();
-                                                            break;
-                                                        }
-                                                        else {
-                                                            STATUS="";
-                                                            isSuccess=false;
-                                                            rtre1.close();
-                                                            break;
-                                                        }
-                                                        //rtre1.close();
-//                                                        STATUS="I";
-//                                                        isSuccess=true;
-//                                                        break;
-                                                    }
-                                                }
-                                                else
-                                                {
-                                                    STATUS="";
-                                                    isSuccess=false;
-                                                    break;
-                                                }
-                                            }
-                                        }
-                                        catch(Exception ee){
-                                            System.out.println(ee.getMessage());
-                                            STATUS="FAIL";
-                                            isSuccess=false;
-                                        }
-                                    }
-                                    else if(OH.equals("B"))
-                                    {
-                                        Socket s=new Socket("192.168.40.20",7000);
-                                        PrintWriter pw=new PrintWriter(s.getOutputStream());
-                                        pw.write(POS+":"+devip);
-                                        pw.flush();
-                                        pw.close();
-                                        s.close();
-                                        POS="";
-                                        try
-                                        {
-                                            String q1 = "select manualSt from OH_ManualOper_Status where OHC='B'";
-                                            Statement st1=con.createStatement();
-                                            while (true)
-                                            {
-                                                ResultSet rs=st1.executeQuery(q1);
-                                                if(rs.next())
-                                                {
-                                                    String manual=rs.getString(1);
-                                                    if(manual.equals("1"))
-                                                    {
-                                                        String qre1="select * from OHRequest_Queue_Data where OHCrane='B'";
-                                                        Statement stre1=con.createStatement();
-                                                        ResultSet rtre1=stre1.executeQuery(qre1);
-                                                        if(rtre1.next())
-                                                        {
-                                                            STATUS="I";
-                                                            isSuccess=true;
-                                                            rtre1.close();
-                                                            break;
-                                                        }
-                                                        else {
-                                                            STATUS="";
-                                                            isSuccess=false;
-                                                            rtre1.close();
-                                                            break;
-                                                        }
-                                                        //rtre1.close();
-//                                                        STATUS="I";
-//                                                        isSuccess=true;
-//                                                        break;
-                                                    }
-                                                }
-                                                else
-                                                {
-                                                    STATUS="";
-                                                    isSuccess=false;
-                                                    break;
-                                                }
-                                            }
-                                        }
-                                        catch(Exception ee){
-                                            System.out.println(ee.getMessage());
-                                            STATUS="FAIL";
-                                            isSuccess=false;
-                                        }
-                                    }
-                                    else if(OH.equals("C"))
-                                    {
-                                        Socket s=new Socket("192.168.40.20",5000);
-                                        PrintWriter pw=new PrintWriter(s.getOutputStream());
-                                        pw.write(POS+":"+devip);
-                                        pw.flush();
-                                        pw.close();
-                                        s.close();
-                                        POS="";
-                                        try
-                                        {
-                                            String q1 = "select manualSt from OH_ManualOper_Status where OHC='C'";
-                                            Statement st1=con.createStatement();
-                                            while (true)
-                                            {
-                                                ResultSet rs=st1.executeQuery(q1);
-                                                if(rs.next())
-                                                {
-                                                    String manual=rs.getString(1);
-                                                    if(manual.equals("1"))
-                                                    {
-                                                        String qre1="select * from OHRequest_Queue_Data where OHCrane='C'";
-                                                        Statement stre1=con.createStatement();
-                                                        ResultSet rtre1=stre1.executeQuery(qre1);
-                                                        if(rtre1.next())
-                                                        {
-                                                            STATUS="I";
-                                                            isSuccess=true;
-                                                            rtre1.close();
-                                                            break;
-                                                        }
-                                                        else {
-                                                            STATUS="";
-                                                            isSuccess=false;
-                                                            rtre1.close();
-                                                            break;
-                                                        }
-                                                        //rtre1.close();
-//                                                        STATUS="I";
-//                                                        isSuccess=true;
-//                                                        break;
-                                                    }
-                                                }
-                                                else
-                                                {
-                                                    STATUS="";
-                                                    isSuccess=false;
-                                                    break;
-                                                }
-                                            }
-                                        }
-                                        catch(Exception ee){
-                                            System.out.println(ee.getMessage());
-                                            STATUS="FAIL";
-                                            isSuccess=false;
-                                        }
+                                        waitForManualReady(OH);
                                     }
                                     else
                                     {
@@ -749,6 +590,87 @@ public class afterRollDoffing extends AppCompatActivity {
                 }
             }
             return z;
+        }
+
+        private void waitForManualReady(String craneCode) {
+            String q1 = "select manualSt from OH_ManualOper_Status where OHC='" + craneCode + "'";
+            String qre1 = "select * from OHRequest_Queue_Data where OHCrane='" + craneCode + "'";
+            int errorCount = 0;
+
+            for (int attempt = 0; attempt < 240; attempt++) {
+                Statement st1 = null;
+                ResultSet rs = null;
+                Statement stre1 = null;
+                ResultSet rtre1 = null;
+                try {
+                    if (con == null || con.isClosed()) {
+                        con = connectionClass.CONN("PeeveeOHCPosSystem1");
+                    }
+                    if (con == null) {
+                        errorCount++;
+                        if (errorCount >= 10) {
+                            STATUS = "FAIL";
+                            isSuccess = false;
+                            return;
+                        }
+                        Thread.sleep(500);
+                        continue;
+                    }
+
+                    st1 = con.createStatement();
+                    rs = st1.executeQuery(q1);
+                    errorCount = 0;
+
+                    if (rs.next()) {
+                        String manual = rs.getString(1);
+                        if ("1".equals(manual != null ? manual.trim() : "")) {
+                            stre1 = con.createStatement();
+                            rtre1 = stre1.executeQuery(qre1);
+                            if (rtre1.next()) {
+                                STATUS = "I";
+                                isSuccess = true;
+                            } else {
+                                STATUS = "";
+                                isSuccess = false;
+                            }
+                            return;
+                        }
+                    } else {
+                        STATUS = "";
+                        isSuccess = false;
+                        return;
+                    }
+                } catch (Exception ee) {
+                    System.out.println(ee.getMessage());
+                    errorCount++;
+                    try {
+                        if (con != null) con.close();
+                    } catch (Exception ignored) {}
+                    con = null;
+                    if (errorCount >= 10) {
+                        STATUS = "FAIL";
+                        isSuccess = false;
+                        return;
+                    }
+                } finally {
+                    try { if (rtre1 != null) rtre1.close(); } catch (Exception ignored) {}
+                    try { if (stre1 != null) stre1.close(); } catch (Exception ignored) {}
+                    try { if (rs != null) rs.close(); } catch (Exception ignored) {}
+                    try { if (st1 != null) st1.close(); } catch (Exception ignored) {}
+                }
+
+                try {
+                    Thread.sleep(500);
+                } catch (InterruptedException ie) {
+                    Thread.currentThread().interrupt();
+                    STATUS = "FAIL";
+                    isSuccess = false;
+                    return;
+                }
+            }
+
+            STATUS = "";
+            isSuccess = false;
         }
 
     }
